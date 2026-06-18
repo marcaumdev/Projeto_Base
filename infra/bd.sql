@@ -56,3 +56,34 @@ INSERT INTO movimentacao (tipo, quantidade, id_produto) VALUES
 ('ENTRADA', 50, 1),
 ('SAIDA', 10, 1),
 ('SAIDA', 5, 2);
+
+CREATE TABLE OperadorAlmoxarifado(
+    id_operador INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    tipo VARCHAR(10) NOT NULL,
+    quantidade INT NOT NULL,
+    usuario_responsavel VARCHAR(55) NOT NULL,
+    id_produto INT NOT NULL,
+    datetime_movimentacao DATETIME NOT NULL DEFAULT GETDATE(),
+);
+
+SELECT * FROM OperadorAlmoxarifado;
+
+CREATE TABLE AdmSistema(
+    id_adm INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    tipo VARCHAR(10) NOT NULL,
+    usuario_responsavel VARCHAR(55) NOT NULL,
+    id_produto INT NOT NULL,
+    datetime_movimentacao DATETIME NOT NULL DEFAULT GETDATE(),
+);
+
+select * from AdmSistema;
+
+CREATE TABLE Usuario(
+    id_usuario INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    tipo VARCHAR(10) NOT NULL,
+    quantidade INT NOT NULL,
+    id_produto INT NOT NULL,
+    datetime_movimentacao DATETIME NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT chk_tipo CHECK (tipo IN ('ENTRADA', 'SAIDA')),
+    CONSTRAINT fk_movimentacao_produto FOREIGN KEY (id_produto) REFERENCES produto(id_produto)
+);
