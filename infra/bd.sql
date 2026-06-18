@@ -56,3 +56,11 @@ INSERT INTO movimentacao (tipo, quantidade, id_produto) VALUES
 ('ENTRADA', 50, 1),
 ('SAIDA', 10, 1),
 ('SAIDA', 5, 2);
+
+
+
+
+
+
+Scaffold-DbContext "Server=
+(localdb)\mssqllocaldb;Database=empresa;Trusted_Connection=True;" 
