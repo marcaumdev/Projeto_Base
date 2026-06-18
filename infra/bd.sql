@@ -46,7 +46,19 @@ CREATE TABLE movimentacao (
     CONSTRAINT fk_movimentacao_produto FOREIGN KEY (id_produto) REFERENCES produto(id_produto)
 );
 
+CREATE TABLE usuario (
+ idUsuario VARCHAR(40) NOT NULL PRIMARY KEY,
+ nome VARCHAR(256) NOT NULL,
+ email VARCHAR(256) NOT NULL,
+ administrador VARCHAR(5) NOT NULL
+)
+
 -- Inserir dados iniciais
+INSERT INTO usuario (nome, email, administrador, idUsuario) VALUES
+('Lucas Souza', 'Lucas@gmail.com', 'true', '1')
+
+
+
 INSERT INTO produto (nome, quantidade_estoque, valor_unitario, minimo_estoque, maximo_estoque) VALUES
 ('Amaciante de roupas', 100, 0.50, 20, 150),
 ('Detergente', 25, 18.90, 10, 60),
@@ -56,3 +68,6 @@ INSERT INTO movimentacao (tipo, quantidade, id_produto) VALUES
 ('ENTRADA', 50, 1),
 ('SAIDA', 10, 1),
 ('SAIDA', 5, 2);
+
+
+SELECT * FROM produto
